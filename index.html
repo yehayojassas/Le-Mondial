@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Mondial — Fichiers</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;600&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{background:#0D0D0D;color:#F0F0F0;font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;padding:2rem}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;text-align:center}
+h1 span{color:#FFD600}
+p{color:#888;font-size:.95rem;text-align:center}
+.cards{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+.card{background:#161616;border:1.5px solid #2A2A2A;border-radius:20px;padding:2rem 2.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;width:260px;text-decoration:none;color:inherit;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card:hover{border-color:#FFD600;transform:translateY(-5px);box-shadow:0 16px 40px rgba(255,214,0,.15)}
+.card-icon{font-size:2.8rem}
+.card-title{font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;font-weight:800;text-align:center}
+.card-desc{font-size:.8rem;color:#888;text-align:center;line-height:1.5}
+.card-btn{margin-top:.5rem;background:#FFD600;color:#0D0D0D;padding:10px 24px;border-radius:8px;font-weight:700;font-size:.85rem;transition:background .2s}
+.card:hover .card-btn{background:#FFC000}
+</style>
+</head>
+<body>
+<div>
+  <h1>LE <span>MONDIAL</span></h1>
+  <p style="margin-top:.5rem">Choisissez le fichier à ouvrir</p>
+</div>
+<div class="cards">
+  <a class="card" href="mondialpreview.html" target="_blank">
+    <div class="card-icon">🍕</div>
+    <div class="card-title">Site Web</div>
+    <div class="card-desc">Prévisualisation complète du site — menu, catégories, carousel, footer</div>
+    <div class="card-btn">Ouvrir →</div>
+  </a>
+  <a class="card" href="mondialsimple.html" target="_blank">
+    <div class="card-icon">📊</div>
+    <div class="card-title">Proposition</div>
+    <div class="card-desc">Page de proposition commerciale — comparaison plateformes vs site propre</div>
+    <div class="card-btn">Ouvrir →</div>
+  </a>
+</div>
+</body>
+</html>
