@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Mondial Pizza & Kebab</title>
+<style>
+:root {
+  --noir: #0D0D0D;
+  --jaune: #FFD600;
+  --jaune2: #FFC000;
+  --gris1: #161616;
+  --gris2: #1E1E1E;
+  --gris3: #2A2A2A;
+  --texte: #F0F0F0;
+  --dim: #888;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--texte);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+
+/* ── NAVBAR ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:rgba(13,13,13,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,214,0,.18)}
+.nav-brand{display:flex;align-items:center;gap:10px}
+.nav-icon{width:38px;height:38px;background:var(--jaune);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;color:var(--noir);animation:pulse-icon 3s ease-in-out infinite}
+@keyframes pulse-icon{0%,100%{box-shadow:0 0 0 0 rgba(255,214,0,.4)}50%{box-shadow:0 0 0 9px rgba(255,214,0,0)}}
+.nav-brand h1{font-size:1rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.nav-brand span{color:var(--jaune)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--jaune)}
+.btn-cart{background:var(--jaune);color:var(--noir);border:none;padding:8px 18px;border-radius:6px;font-weight:800;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:6px;transition:transform .15s,background .2s}
+.btn-cart:hover{background:var(--jaune2);transform:scale(1.05)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 2rem 2rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 70% at 50% 40%,rgba(255,214,0,.06) 0%,transparent 65%)}
+.circle-anim{position:absolute;border-radius:50%;border:1px solid rgba(255,214,0,.07);animation:expand-circle 6s ease-out infinite}
+.circle-anim:nth-child(1){width:300px;height:300px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:0s}
+.circle-anim:nth-child(2){width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:1.5s}
+.circle-anim:nth-child(3){width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:3s}
+@keyframes expand-circle{0%{opacity:.5;transform:translate(-50%,-50%) scale(.8)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+.floating-dots{position:absolute;inset:0;pointer-events:none}
+.dot{position:absolute;width:4px;height:4px;background:var(--jaune);border-radius:50%;opacity:0;animation:float-dot 8s ease-in-out infinite}
+@keyframes float-dot{0%{opacity:0;transform:translateY(0) scale(0)}20%{opacity:.6;transform:translateY(-30px) scale(1)}80%{opacity:.3;transform:translateY(-120px) scale(.5)}100%{opacity:0;transform:translateY(-180px) scale(0)}}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-badge{display:inline-block;background:var(--jaune);color:var(--noir);font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:1.5rem;opacity:0;animation:fade-up .6s ease forwards .3s}
+.hero-title{font-size:clamp(2.8rem,7vw,5rem);font-weight:900;letter-spacing:-.03em;line-height:1;margin-bottom:1rem}
+.hero-title .word{display:inline-block;overflow:hidden}
+.hero-title .word span{display:inline-block;animation:slide-up-word .7s cubic-bezier(.22,1,.36,1) forwards;opacity:0;transform:translateY(100%)}
+.hero-title .yellow{color:var(--jaune)}
+.hero-sub{color:var(--dim);font-size:1rem;margin-bottom:2rem;opacity:0;animation:fade-up .6s ease forwards 1.2s}
+@keyframes slide-up-word{to{opacity:1;transform:translateY(0)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fade-up .6s ease forwards 1.5s}
+.btn-primary{background:var(--jaune);color:var(--noir);padding:14px 32px;border-radius:8px;font-weight:800;font-size:1rem;border:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,214,0,.35)}
+.btn-outline{background:transparent;color:var(--texte);padding:14px 32px;border-radius:8px;font-weight:600;font-size:1rem;border:2px solid #333;cursor:pointer;transition:border-color .2s,color .2s}
+.btn-outline:hover{border-color:var(--jaune);color:var(--jaune)}
+.hero-stats{display:flex;gap:2.5rem;justify-content:center;margin-top:3rem;opacity:0;animation:fade-up .6s ease forwards 1.8s}
+.stat{text-align:center}
+.stat-num{font-size:1.8rem;font-weight:900;color:var(--jaune)}
+.stat-label{font-size:.75rem;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fade-up .6s ease forwards 2.2s;color:var(--dim);font-size:.75rem;letter-spacing:.1em}
+.scroll-arrow{width:24px;height:24px;border-right:2px solid var(--jaune);border-bottom:2px solid var(--jaune);transform:rotate(45deg);animation:bounce-arrow 1.5s ease-in-out infinite}
+@keyframes bounce-arrow{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(6px)}}
+
+/* ── TICKER ── */
+.ticker-wrap{background:var(--jaune);padding:10px 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;gap:0;animation:ticker-scroll 32s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{display:inline-flex;align-items:center;gap:12px;color:var(--noir);font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:0 2rem}
+.ticker-dot{width:6px;height:6px;background:var(--noir);border-radius:50%;opacity:.4}
+@keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── CAROUSEL VEDETTES ── */
+.carousel-section{padding:4rem 2rem}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.section-label{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:900;letter-spacing:-.01em}
+.section-label::before{content:'';display:block;width:12px;height:12px;background:var(--jaune);border-radius:50%}
+.carousel-nav{display:flex;gap:8px}
+.carousel-btn{width:36px;height:36px;border-radius:50%;border:2px solid #333;background:transparent;color:var(--texte);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.carousel-btn:hover{border-color:var(--jaune);color:var(--jaune)}
+.carousel-outer{overflow:hidden;position:relative}
+.carousel-track{display:flex;gap:16px;transition:transform .5s cubic-bezier(.25,1,.5,1)}
+.carousel-card{flex-shrink:0;width:220px;background:var(--gris2);border:1px solid #2A2A2A;border-radius:14px;padding:1.2rem;cursor:pointer;transition:border-color .25s,transform .25s}
+.carousel-card:hover{border-color:var(--jaune);transform:translateY(-4px)}
+.card-thumb{width:100%;height:110px;background:var(--gris3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--dim);margin-bottom:.9rem;position:relative;overflow:hidden}
+.card-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,214,0,.05) 0%,transparent 60%)}
+.card-cat{font-size:.65rem;font-weight:700;color:var(--jaune);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.card-name{font-size:.9rem;font-weight:700;margin-bottom:4px;line-height:1.25}
+.card-desc{font-size:.75rem;color:var(--dim);line-height:1.4;margin-bottom:10px}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.card-price{font-size:1rem;font-weight:900;color:var(--jaune)}
+.card-add{width:28px;height:28px;background:var(--jaune);color:var(--noir);border:none;border-radius:50%;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.card-add:active{transform:scale(.8)}
+
+/* ══════════════════════════════════════════
+   ██████  SECTION CATÉGORIES WOW  ██████
+   ══════════════════════════════════════════ */
+
+/* Barre sticky catégories */
+.cat-sticky{
+  position:sticky;top:62px;z-index:100;
+  background:rgba(13,13,13,.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,214,0,.12);
+  padding:0 2rem;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.cat-sticky::-webkit-scrollbar{display:none}
+.cat-sticky-inner{
+  display:flex;gap:6px;padding:12px 0;
+  min-width:max-content;
+}
+.cat-pill{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 18px;border-radius:100px;
+  border:1.5px solid #282828;
+  background:transparent;
+  color:var(--dim);font-size:.82rem;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.cat-pill::before{
+  content:'';position:absolute;inset:0;
+  background:var(--jaune);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s ease;
+  z-index:0;border-radius:100px;
+}
+.cat-pill span{position:relative;z-index:1}
+.cat-pill.active,.cat-pill:hover{
+  color:var(--noir);border-color:var(--jaune);
+  transform:translateY(-1px);
+  box-shadow:0 4px 20px rgba(255,214,0,.25);
+}
+.cat-pill.active::before,.cat-pill:hover::before{transform:scaleX(1)}
+.cat-pill-icon{font-size:1rem;position:relative;z-index:1}
+
+/* Section titre catégories */
+.cats-intro{
+  padding:5rem 2rem 2rem;
+  text-align:center;
+}
+.cats-intro h2{
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:900;letter-spacing:-.02em;margin-bottom:.5rem;
+}
+.cats-intro h2 span{color:var(--jaune)}
+.cats-intro p{color:var(--dim);font-size:.95rem}
+
+/* Grille de cartes catégories */
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+  padding:2rem;
+  max-width:1400px;
+  margin:0 auto;
+}
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Carte catégorie */
+.catcard{
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  cursor:pointer;
+  background:var(--gris2);
+  border:1px solid #242424;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease, border-color .25s;
+  aspect-ratio:1/1;
+}
+/* grande carte (première) */
+.catcard.big{grid-row:span 2;aspect-ratio:auto}
+.catcard.wide{grid-column:span 2;aspect-ratio:2/1}
+
+.catcard:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,214,0,.3);
+  border-color:rgba(255,214,0,.4);
+}
+
+/* fond géométrique unique par catégorie */
+.catcard-bg{
+  position:absolute;inset:0;
+  transition:transform .5s ease, opacity .3s ease;
+}
+.catcard:hover .catcard-bg{transform:scale(1.08)}
+
+/* overlay dégradé */
+.catcard-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(0,0,0,.1) 0%,rgba(0,0,0,.75) 100%);
+  transition:opacity .3s ease;
+}
+.catcard:hover .catcard-overlay{opacity:.6}
+
+/* shine hover */
+.catcard::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,214,0,.08) 50%,transparent 60%);
+  transform:translateX(-100%);
+  transition:transform .5s ease;
+}
+.catcard:hover::after{transform:translateX(100%)}
+
+/* contenu carte catégorie */
+.catcard-content{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.4rem;
+  z-index:2;
+}
+.catcard-icon{
+  font-size:2.2rem;margin-bottom:.5rem;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.5));
+  transform:translateY(0);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+}
+.catcard:hover .catcard-icon{transform:translateY(-4px) scale(1.15)}
+.catcard-name{
+  font-size:1.05rem;font-weight:800;line-height:1.2;
+  text-shadow:0 2px 8px rgba(0,0,0,.8);
+}
+.catcard.big .catcard-name{font-size:1.5rem}
+.catcard-count{
+  font-size:.72rem;font-weight:600;letter-spacing:.08em;
+  color:rgba(255,255,255,.6);margin-top:3px;
+}
+.catcard-badge{
+  position:absolute;top:1rem;right:1rem;
+  background:var(--jaune);color:var(--noir);
+  font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+  opacity:0;transform:translateY(-6px);
+  transition:opacity .25s ease,transform .25s ease;
+  z-index:3;
+}
+.catcard:hover .catcard-badge{opacity:1;transform:translateY(0)}
+
+/* fonds géométriques CSS par catégorie */
+.bg-pizza{background:
+  radial-gradient(circle at 20% 80%,#3a1a00 0%,transparent 50%),
+  radial-gradient(circle at 80% 20%,#2a1500 0%,transparent 50%),
+  linear-gradient(135deg,#1a0a00,#2d1800);
+}
+.bg-pizza::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle 60px at 30% 60%,rgba(255,140,0,.18) 0%,transparent 70%),
+    radial-gradient(circle 40px at 70% 30%,rgba(255,100,0,.12) 0%,transparent 70%);
+}
+
+.bg-kebab{background:linear-gradient(135deg,#0a1a0a,#102010);
+  background-image:repeating-linear-gradient(45deg,rgba(255,214,0,.03) 0,rgba(255,214,0,.03) 1px,transparent 1px,transparent 12px),
+  repeating-linear-gradient(-45deg,rgba(255,214,0,.03) 0,rgba(255,214,0,.03) 1px,transparent 1px,transparent 12px),
+  linear-gradient(135deg,#0a1a0a,#102010);
+}
+
+.bg-pides{background:linear-gradient(160deg,#0d0d1f,#1a1a3a);
+  background-image:
+  radial-gradient(circle at 15% 85%,rgba(100,80,255,.15) 0%,transparent 50%),
+  radial-gradient(circle at 85% 15%,rgba(80,60,200,.1) 0%,transparent 50%),
+  linear-gradient(160deg,#0d0d1f,#1a1a3a);
+}
+
+.bg-assiettes{background:linear-gradient(135deg,#1a0a1a,#2a102a);
+  background-image:
+  radial-gradient(circle at 50% 50%,rgba(200,50,200,.1) 0%,transparent 60%),
+  linear-gradient(135deg,#1a0a1a,#2a102a);
+}
+
+.bg-sandwiches{background:linear-gradient(135deg,#0f1a0a,#182810);
+  background-image:
+  repeating-conic-gradient(rgba(255,214,0,.04) 0deg 15deg,transparent 15deg 30deg),
+  linear-gradient(135deg,#0f1a0a,#182810);
+}
+
+.bg-snacks{background:linear-gradient(160deg,#1a1000,#2a1a00);
+  background-image:
+  radial-gradient(circle at 80% 80%,rgba(255,180,0,.12) 0%,transparent 50%),
+  radial-gradient(circle at 20% 20%,rgba(255,120,0,.08) 0%,transparent 40%),
+  linear-gradient(160deg,#1a1000,#2a1a00);
+}
+
+.bg-tacos{background:linear-gradient(135deg,#1a0505,#2a0a0a);
+  background-image:
+  radial-gradient(circle at 60% 40%,rgba(255,60,60,.12) 0%,transparent 50%),
+  linear-gradient(135deg,#1a0505,#2a0a0a);
+}
+
+.bg-desserts{background:linear-gradient(135deg,#0d0a1a,#1a1530);
+  background-image:
+  radial-gradient(circle at 25% 75%,rgba(180,120,255,.12) 0%,transparent 50%),
+  radial-gradient(circle at 75% 25%,rgba(255,180,80,.08) 0%,transparent 40%),
+  linear-gradient(135deg,#0d0a1a,#1a1530);
+}
+
+.bg-bna{background:linear-gradient(135deg,#001a2a,#00293d);
+  background-image:
+  radial-gradient(circle at 50% 30%,rgba(0,160,255,.1) 0%,transparent 55%),
+  linear-gradient(135deg,#001a2a,#00293d);
+}
+
+.bg-ba{background:linear-gradient(135deg,#0a0015,#160020);
+  background-image:
+  radial-gradient(circle at 30% 70%,rgba(150,0,255,.12) 0%,transparent 50%),
+  linear-gradient(135deg,#0a0015,#160020);
+}
+
+.bg-salades{background:linear-gradient(135deg,#001a05,#012a0a);
+  background-image:
+  radial-gradient(circle at 70% 40%,rgba(0,200,80,.1) 0%,transparent 50%),
+  linear-gradient(135deg,#001a05,#012a0a);
+}
+
+/* animation entrée des cartes */
+.catcard{opacity:0;transform:translateY(30px) scale(.96)}
+.catcard.cat-visible{
+  animation:cat-enter .6s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes cat-enter{
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* ── MENU SECTION ── */
+.menu-section{padding:3rem 2rem;max-width:1200px;margin:0 auto}
+.msection-title{font-size:1.3rem;font-weight:800;margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:2px solid var(--jaune);display:flex;align-items:center;gap:10px}
+.msection-title::before{content:'';width:10px;height:10px;background:var(--jaune);border-radius:50%;display:block;flex-shrink:0}
+.chips{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+.chip{padding:5px 14px;border-radius:20px;font-size:.8rem;font-weight:600;border:1px solid #333;color:var(--dim);cursor:pointer;background:transparent;transition:all .2s}
+.chip.active,.chip:hover{background:var(--jaune);color:var(--noir);border-color:var(--jaune)}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-bottom:2.5rem}
+.pcard{background:var(--gris2);border:1px solid #252525;border-radius:10px;padding:1rem 1.1rem;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;transition:border-color .2s,transform .2s;opacity:0;transform:translateY(20px)}
+.pcard.visible{opacity:1;transform:translateY(0);transition:opacity .4s ease,transform .4s ease,border-color .2s}
+.pcard:hover{border-color:var(--jaune);transform:translateY(-2px)}
+.pthumb{width:50px;height:50px;background:var(--gris3);border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;color:var(--dim)}
+.pinfo{flex:1;min-width:0}
+.pname{font-size:.88rem;font-weight:700;margin-bottom:3px;line-height:1.3}
+.pdesc{font-size:.76rem;color:var(--dim);line-height:1.4}
+.pright{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex-shrink:0}
+.pprice{font-size:.92rem;font-weight:800;color:var(--jaune);white-space:nowrap}
+.padd{width:28px;height:28px;background:var(--jaune);color:var(--noir);border:none;border-radius:50%;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.padd:active{transform:scale(.8)}
+
+/* ── FOOTER ── */
+footer{background:var(--gris1);border-top:2px solid var(--jaune);padding:3rem 2rem 1.5rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-bottom:2rem}
+.footer-col h4{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--jaune);margin-bottom:1rem}
+.footer-col p,.footer-col a{font-size:.83rem;color:var(--dim);line-height:2;display:block;text-decoration:none}
+.footer-col a:hover{color:var(--jaune)}
+.footer-brand-row{display:flex;align-items:center;gap:10px;margin-bottom:.7rem}
+.fbr-icon{width:34px;height:34px;background:var(--jaune);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:var(--noir)}
+.fbr-name{font-size:.9rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1.15}
+.badge-open{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--jaune);color:var(--jaune);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,214,0,.08);margin-top:.4rem}
+.dot-green{width:6px;height:6px;background:#4ade80;border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.footer-bottom{border-top:1px solid #1E1E1E;padding-top:1.2rem;text-align:center;font-size:.75rem;color:#444}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-icon">M</div>
+    <h1>LE MONDIAL<br><span>PIZZA & KEBAB</span></h1>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#cats" class="active">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#">Avis</a></li>
+    <li><a href="#">Mentions légales</a></li>
+    <li><a href="#" style="color:var(--dim)">FR | DE | EN</a></li>
+  </ul>
+  <button class="btn-cart">🛒 Panier <span id="cart-count" style="background:var(--noir);color:var(--jaune);font-size:.7rem;font-weight:800;padding:2px 6px;border-radius:10px">0</span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="circle-anim"></div>
+    <div class="circle-anim"></div>
+    <div class="circle-anim"></div>
+  </div>
+  <div class="floating-dots" id="dots"></div>
+  <div class="hero-content">
+    <span class="hero-badge">Pizza · Kebab · Pides · Tacos · Aigle</span>
+    <h1 class="hero-title">
+      <span class="word"><span style="animation-delay:.5s">LE&nbsp;</span></span>
+      <span class="word"><span class="yellow" style="animation-delay:.65s">MONDIAL</span></span><br>
+      <span class="word"><span style="animation-delay:.85s">PIZZA&nbsp;</span></span>
+      <span class="word"><span style="animation-delay:.95s">&amp;&nbsp;</span></span>
+      <span class="word"><span class="yellow" style="animation-delay:1.05s">KEBAB</span></span>
+    </h1>
+    <p class="hero-sub">Commandez en ligne — Pizzas artisanales, kebabs et spécialités turques à Aigle.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})">Commander maintenant</button>
+      <button class="btn-outline" onclick="document.getElementById('carousel').scrollIntoView({behavior:'smooth'})">Voir les vedettes</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-target="30">0</div><div class="stat-label">Pizzas</div></div>
+      <div class="stat"><div class="stat-num" data-target="11">0</div><div class="stat-label">Catégories</div></div>
+      <div class="stat"><div class="stat-num" data-target="80">0</div><div class="stat-label">Produits</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Découvrir</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- CAROUSEL VEDETTES -->
+<section class="carousel-section" id="carousel">
+  <div class="section-header">
+    <div class="section-label">Nos vedettes</div>
+    <div class="carousel-nav">
+      <button class="carousel-btn" id="prev">‹</button>
+      <button class="carousel-btn" id="next">›</button>
+    </div>
+  </div>
+  <div class="carousel-outer">
+    <div class="carousel-track" id="track"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION CATÉGORIES WOW
+     ══════════════════════════════════ -->
+<div id="cats">
+
+  <div class="cats-intro">
+    <h2>Toute la <span>carte</span></h2>
+    <p>Choisissez votre catégorie et laissez-vous tenter</p>
+  </div>
+
+  <!-- BARRE STICKY PILLS -->
+  <div class="cat-sticky">
+    <div class="cat-sticky-inner" id="cat-pills"></div>
+  </div>
+
+  <!-- GRILLE VISUELLE CATÉGORIES -->
+  <div class="cat-grid" id="cat-grid"></div>
+
+</div>
+
+<!-- MENU PRODUITS (affiché après clic sur catégorie) -->
+<div id="menu-products" style="display:none">
+
+  <div class="menu-section">
+    <h2 class="msection-title" id="salades">Salades</h2>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">SAL</div><div class="pinfo"><div class="pname">Cocktail de crevettes</div><div class="pdesc">Salade verte et crevettes</div></div><div class="pright"><div class="pprice">13,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAL</div><div class="pinfo"><div class="pname">Salade grecque</div><div class="pdesc">Salade verte, tomate, concombre, olives, oignons et feta</div></div><div class="pright"><div class="pprice">13,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAL</div><div class="pinfo"><div class="pname">Salade du chef</div><div class="pdesc">Tomates, carottes, maïs, thon et fromage</div></div><div class="pright"><div class="pprice">13,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAL</div><div class="pinfo"><div class="pname">Salade mêlée</div></div><div class="pright"><div class="pprice">10,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAL</div><div class="pinfo"><div class="pname">Salade berger</div><div class="pdesc">Tomate, persil, oignons, poivrons, concombres</div></div><div class="pright"><div class="pprice">13,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAL</div><div class="pinfo"><div class="pname">Salade verte</div></div><div class="pright"><div class="pprice">8,00 CHF</div><button class="padd">+</button></div></div>
+    </div>
+
+    <h2 class="msection-title" id="pizza32">Pizza — Ø32cm</h2>
+    <div class="chips"><button class="chip active">Ø32cm</button><button class="chip">Ø36cm</button></div>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Margherita</div><div class="pdesc">Tomate, mozzarella, origan</div></div><div class="pright"><div class="pprice">18,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Mondial</div><div class="pdesc">Kebab, olives, poivrons, champignons</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Quatre Fromages</div><div class="pdesc">Mozzarella, parmesan, gorgonzola, chèvre</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Capricciosa</div><div class="pdesc">Jambon, anchois, câpres, champignons</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Chorizo</div><div class="pdesc">Tomate, mozzarella, chorizo piquant</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Hawaï</div><div class="pdesc">Tomate, mozzarella, ananas, jambon</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Tunisienne</div><div class="pdesc">Mozzarella, merguez, oignons, piquant</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Grecque</div><div class="pdesc">Mozzarella, feta, olives, oignons</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Lardée</div><div class="pdesc">Tomate, mozzarella, lard, oeuf</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Marinara</div><div class="pdesc">Tomate, mozzarella, fruits de mer</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Thon</div><div class="pdesc">Tomate, mozzarella, thon, oignons, olives</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PIZ</div><div class="pinfo"><div class="pname">Pizza Calzone</div><div class="pdesc">Jambon, poivrons, champignons</div></div><div class="pright"><div class="pprice">20,00 CHF</div><button class="padd">+</button></div></div>
+    </div>
+
+    <h2 class="msection-title" id="pides">Pides</h2>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">PID</div><div class="pinfo"><div class="pname">Pide Au Oeuf</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PID</div><div class="pinfo"><div class="pname">Pide Au Kebab</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PID</div><div class="pinfo"><div class="pname">Pide Aux Épinards</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PID</div><div class="pinfo"><div class="pname">Pide Au Sucuk</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PID</div><div class="pinfo"><div class="pname">Pide Viande Hachée</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">PID</div><div class="pinfo"><div class="pname">Pide Au Fromage</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+    </div>
+
+    <h2 class="msection-title" id="assiettes">Assiettes</h2>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">ASS</div><div class="pinfo"><div class="pname">Assiette Kebab Agneau</div><div class="pdesc">Frites, ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">24,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">ASS</div><div class="pinfo"><div class="pname">Assiette Kebab Poulet</div><div class="pdesc">Frites, ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">24,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">ASS</div><div class="pinfo"><div class="pname">Assiette Köfte</div><div class="pdesc">Frites, ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">24,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">ASS</div><div class="pinfo"><div class="pname">Assiette Falafel</div><div class="pdesc">Frites, ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">24,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">ASS</div><div class="pinfo"><div class="pname">Assiette Cordon Bleu</div><div class="pdesc">Frites, ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">24,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">ASS</div><div class="pinfo"><div class="pname">Assiette Ailes De Poulet</div><div class="pdesc">Frites, ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">24,00 CHF</div><button class="padd">+</button></div></div>
+    </div>
+
+    <h2 class="msection-title" id="sandwiches">Sandwiches</h2>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">SAN</div><div class="pinfo"><div class="pname">Kebab Agneau Veau</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">14,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAN</div><div class="pinfo"><div class="pname">Kebab Poulet</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">14,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAN</div><div class="pinfo"><div class="pname">Dürüm Agneau</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">15,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAN</div><div class="pinfo"><div class="pname">Dürüm Poulet</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">15,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAN</div><div class="pinfo"><div class="pname">Lahmacun avec salade</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">15,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SAN</div><div class="pinfo"><div class="pname">Dürüm Falafel</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">15,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">FRI</div><div class="pinfo"><div class="pname">Portion de frites</div></div><div class="pright"><div class="pprice">9,00 CHF</div><button class="padd">+</button></div></div>
+    </div>
+
+    <h2 class="msection-title" id="snacks">Snacks & box</h2>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">SNK</div><div class="pinfo"><div class="pname">Döner box</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">16,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SNK</div><div class="pinfo"><div class="pname">Chicken nuggets box</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">16,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SNK</div><div class="pinfo"><div class="pname">Cheeseburger</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">13,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SNK</div><div class="pinfo"><div class="pname">Double cheeseburger</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">15,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SNK</div><div class="pinfo"><div class="pname">Panini Kebab</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">15,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">SNK</div><div class="pinfo"><div class="pname">Hot-dog</div><div class="pdesc">Ingrédients et sauce au choix</div></div><div class="pright"><div class="pprice">10,00 CHF</div><button class="padd">+</button></div></div>
+    </div>
+
+    <h2 class="msection-title" id="tacos">Tacos</h2>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">TAC</div><div class="pinfo"><div class="pname">Tacos Nuggets</div><div class="pdesc">Ingrédients et deux sauces au choix</div></div><div class="pright"><div class="pprice">14,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard" style="border-color:#FFD600;background:rgba(255,214,0,.04)"><div class="pthumb" style="background:rgba(255,214,0,.15);color:var(--jaune)">MENU</div><div class="pinfo"><div class="pname">Tacos Nuggets menu</div><div class="pdesc">Avec frites et Coca-Cola 0,33l</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">TAC</div><div class="pinfo"><div class="pname">Tacos Mixte</div><div class="pdesc">Deux viandes, ingrédients et deux sauces</div></div><div class="pright"><div class="pprice">15,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard" style="border-color:#FFD600;background:rgba(255,214,0,.04)"><div class="pthumb" style="background:rgba(255,214,0,.15);color:var(--jaune)">MENU</div><div class="pinfo"><div class="pname">Tacos Mixte menu</div><div class="pdesc">Avec frites et Coca-Cola 0,33l</div></div><div class="pright"><div class="pprice">21,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">TAC</div><div class="pinfo"><div class="pname">Tacos Viande hachée</div><div class="pdesc">Ingrédients et deux sauces au choix</div></div><div class="pright"><div class="pprice">14,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">TAC</div><div class="pinfo"><div class="pname">Tacos Emincé de poulet</div><div class="pdesc">Ingrédients et deux sauces au choix</div></div><div class="pright"><div class="pprice">14,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">TAC</div><div class="pinfo"><div class="pname">Tacos Merguez</div><div class="pdesc">Ingrédients et deux sauces au choix</div></div><div class="pright"><div class="pprice">14,00 CHF</div><button class="padd">+</button></div></div>
+    </div>
+
+    <h2 class="msection-title" id="desserts">Desserts</h2>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">DES</div><div class="pinfo"><div class="pname">Tulumba (3 pièces)</div></div><div class="pright"><div class="pprice">7,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">DES</div><div class="pinfo"><div class="pname">Tiramisu</div></div><div class="pright"><div class="pprice">8,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">DES</div><div class="pinfo"><div class="pname">Baklava (3 pièces)</div></div><div class="pright"><div class="pprice">7,00 CHF</div><button class="padd">+</button></div></div>
+    </div>
+
+    <h2 class="msection-title" id="bna">Boissons sans alcool</h2>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">BOI</div><div class="pinfo"><div class="pname">Coca-Cola 0,5l</div><div class="pdesc">Contient de la caféine</div></div><div class="pright"><div class="pprice">4,50 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">BOI</div><div class="pinfo"><div class="pname">Coca-Cola 1,5l</div></div><div class="pright"><div class="pprice">7,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">BOI</div><div class="pinfo"><div class="pname">Fanta 0,5l</div></div><div class="pright"><div class="pprice">4,50 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">BOI</div><div class="pinfo"><div class="pname">Sprite 0,5l</div></div><div class="pright"><div class="pprice">4,50 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">BOI</div><div class="pinfo"><div class="pname">Red Bull 0,25l</div><div class="pdesc">80 mg caféine / 100ml</div></div><div class="pright"><div class="pprice">5,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">BOI</div><div class="pinfo"><div class="pname">Ayran 0,33l</div></div><div class="pright"><div class="pprice">4,50 CHF</div><button class="padd">+</button></div></div>
+    </div>
+
+    <h2 class="msection-title" id="ba">Boissons alcoolisées</h2>
+    <div class="products" data-section>
+      <div class="pcard"><div class="pthumb">BIE</div><div class="pinfo"><div class="pname">Bière Suisse 0,5l</div><div class="pdesc">5% vol.</div></div><div class="pright"><div class="pprice">6,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">BIE</div><div class="pinfo"><div class="pname">Heineken 0,25l</div><div class="pdesc">5% vol.</div></div><div class="pright"><div class="pprice">5,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">BIE</div><div class="pinfo"><div class="pname">Super Bock 0,5l</div><div class="pdesc">5% vol.</div></div><div class="pright"><div class="pprice">6,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">BIE</div><div class="pinfo"><div class="pname">Desperados 0,33l</div><div class="pdesc">5% vol.</div></div><div class="pright"><div class="pprice">6,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">VIN</div><div class="pinfo"><div class="pname">Vin Blanc 0,5l</div><div class="pdesc">10% vol.</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">VIN</div><div class="pinfo"><div class="pname">Vin Rosé 0,5l</div><div class="pdesc">12% vol.</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+      <div class="pcard"><div class="pthumb">VIN</div><div class="pinfo"><div class="pname">Vin Rouge 0,5l</div><div class="pdesc">14% vol.</div></div><div class="pright"><div class="pprice">19,00 CHF</div><button class="padd">+</button></div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-brand-row"><div class="fbr-icon">M</div><div class="fbr-name">Le Mondial<br>Pizza & Kebab</div></div>
+      <p>Pizzas artisanales, kebabs<br>et spécialités turques à Aigle.</p>
+      <div class="badge-open"><span class="dot-green"></span> Ouvert maintenant</div>
+    </div>
+    <div class="footer-col">
+      <h4>Adresse</h4>
+      <p>9 Rue de La Gare</p><p>1860 Aigle (VD), Suisse</p><p style="margin-top:.4rem">021 XXX XX XX</p>
+    </div>
+    <div class="footer-col">
+      <h4>Horaires</h4>
+      <p>Lun – Sam : 10h30 – 22h45</p><p>Dimanche : 11h00 – 22h45</p>
+    </div>
+    <div class="footer-col">
+      <h4>Informations</h4>
+      <a href="#">Conditions d'utilisation</a>
+      <a href="#">Déclaration de confidentialité</a>
+      <a href="#">Politique cookies</a>
+      <a href="#">Mentions légales</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Le Mondial Pizza & Kebab — 9 Rue de La Gare, 1860 Aigle</div>
+</footer>
+
+<script>
+// ── DOTS HERO ──
+const dotsEl = document.getElementById('dots');
+for(let i=0;i<18;i++){
+  const d=document.createElement('div');d.className='dot';
+  d.style.cssText=`left:${5+Math.random()*90}%;top:${20+Math.random()*70}%;animation-delay:${Math.random()*8}s;animation-duration:${6+Math.random()*5}s`;
+  dotsEl.appendChild(d);
+}
+
+// ── COMPTEURS ──
+function animCount(el,target){
+  let v=0;const s=target/60;
+  const t=setInterval(()=>{v=Math.min(v+s,target);el.textContent=Math.floor(v)+(target>=10?'+':'');if(v>=target)clearInterval(t)},25);
+}
+setTimeout(()=>document.querySelectorAll('.stat-num').forEach(el=>animCount(el,+el.dataset.target)),1900);
+
+// ── TICKER ──
+const items=['Pizza Mondial','Kebab Agneau','Tacos Mixte','Pide Sucuk','Assiette Köfte','Baklava','Dürüm Poulet','Pizza Chorizo','Tiramisu','Döner box','Pizza Hawaï','Chicken Nuggets'];
+const tkEl=document.getElementById('ticker');
+const tkHtml=items.map(t=>`<span class="ticker-item">${t}<span class="ticker-dot"></span></span>`).join('');
+tkEl.innerHTML=tkHtml+tkHtml;
+
+// ── CAROUSEL ──
+const vedettes=[
+  {cat:'Pizza',name:'Pizza Mondial',desc:'Kebab, olives, poivrons, champignons',price:'20,00 CHF',th:'PIZ'},
+  {cat:'Tacos',name:'Tacos Mixte',desc:'Deux viandes, ingrédients et deux sauces',price:'15,00 CHF',th:'TAC'},
+  {cat:'Assiette',name:'Assiette Kebab Agneau',desc:'Servi avec frites et sauce au choix',price:'24,00 CHF',th:'ASS'},
+  {cat:'Sandwich',name:'Dürüm Agneau',desc:'Ingrédients et sauce au choix',price:'15,00 CHF',th:'SAN'},
+  {cat:'Pizza',name:'Pizza Quatre Fromages',desc:'Mozzarella, parmesan, gorgonzola, chèvre',price:'20,00 CHF',th:'PIZ'},
+  {cat:'Pide',name:'Pide Au Kebab',desc:'Pide garnie au kebab',price:'19,00 CHF',th:'PID'},
+  {cat:'Snack',name:'Panini Burger',desc:'Ingrédients et sauce au choix',price:'18,00 CHF',th:'SNK'},
+  {cat:'Dessert',name:'Baklava (3 pièces)',desc:'Spécialité turque',price:'7,00 CHF',th:'DES'},
+  {cat:'Pizza',name:'Pizza Chorizo',desc:'Tomate, mozzarella, chorizo piquant',price:'20,00 CHF',th:'PIZ'},
+  {cat:'Boisson',name:'Red Bull 0,25l',desc:'80 mg caféine / 100ml',price:'5,00 CHF',th:'BOI'},
+];
+const trackEl=document.getElementById('track');
+vedettes.forEach(v=>{
+  trackEl.innerHTML+=`<div class="carousel-card"><div class="card-thumb">${v.th}</div><div class="card-cat">${v.cat}</div><div class="card-name">${v.name}</div><div class="card-desc">${v.desc}</div><div class="card-footer"><span class="card-price">${v.price}</span><button class="card-add" onclick="addToCart()">+</button></div></div>`;
+});
+let ci=0;const cw=236;
+const maxCI=()=>Math.max(0,vedettes.length-Math.floor(trackEl.parentElement.offsetWidth/cw));
+document.getElementById('next').onclick=()=>{ci=Math.min(ci+1,maxCI());trackEl.style.transform=`translateX(-${ci*cw}px)`};
+document.getElementById('prev').onclick=()=>{ci=Math.max(ci-1,0);trackEl.style.transform=`translateX(-${ci*cw}px)`};
+setInterval(()=>{ci=ci>=maxCI()?0:ci+1;trackEl.style.transform=`translateX(-${ci*cw}px)`},3500);
+
+// ════════════════════════════════════════════
+// CATÉGORIES WOW
+// ════════════════════════════════════════════
+const CATS=[
+  {id:'salades',   name:'Salades',            count:'6 produits',  icon:'🥗', bg:'bg-salades',     badge:'Fraîcheur'},
+  {id:'pizza32',   name:'Pizza Ø32cm',         count:'25 pizzas',   icon:'🍕', bg:'bg-pizza',       badge:'Artisanales', size:'big'},
+  {id:'pizza36',   name:'Pizza Ø36cm',         count:'25 pizzas',   icon:'🍕', bg:'bg-pizza',       badge:'Familiale'},
+  {id:'pides',     name:'Pides',               count:'6 pides',     icon:'🫓', bg:'bg-pides',       badge:'Turc'},
+  {id:'assiettes', name:'Assiettes',           count:'9 assiettes', icon:'🍽️', bg:'bg-assiettes',   badge:'Complet', size:'wide'},
+  {id:'sandwiches',name:'Sandwiches',          count:'10 sandwiches',icon:'🥙',bg:'bg-sandwiches',  badge:'Rapide'},
+  {id:'snacks',    name:'Snacks & Box',        count:'11 produits', icon:'🍔', bg:'bg-snacks',      badge:'Street food'},
+  {id:'tacos',     name:'Tacos',               count:'11 tacos',    icon:'🌮', bg:'bg-tacos',       badge:'Populaire'},
+  {id:'desserts',  name:'Desserts',            count:'3 desserts',  icon:'🍮', bg:'bg-desserts',    badge:'Sucré'},
+  {id:'bna',       name:'Boissons',            count:'14 boissons', icon:'🥤', bg:'bg-bna',         badge:'Fraîches', size:'wide'},
+  {id:'ba',        name:'Boissons Alcoolisées',count:'7 boissons',  icon:'🍺', bg:'bg-ba',          badge:'Adulte'},
+];
+
+const grid=document.getElementById('cat-grid');
+const pillsEl=document.getElementById('cat-pills');
+
+CATS.forEach((c,i)=>{
+  // carte
+  const card=document.createElement('div');
+  card.className='catcard'+(c.size?' '+c.size:'');
+  card.innerHTML=`
+    <div class="catcard-bg ${c.bg}"></div>
+    <div class="catcard-overlay"></div>
+    <span class="catcard-badge">${c.badge}</span>
+    <div class="catcard-content">
+      <div class="catcard-icon">${c.icon}</div>
+      <div class="catcard-name">${c.name}</div>
+      <div class="catcard-count">${c.count}</div>
+    </div>`;
+  card.style.animationDelay=`${i*0.07}s`;
+  card.addEventListener('click',()=>openCat(c.id,c.name));
+  grid.appendChild(card);
+
+  // pill
+  const pill=document.createElement('button');
+  pill.className='cat-pill';
+  pill.dataset.cat=c.id;
+  pill.innerHTML=`<span class="cat-pill-icon">${c.icon}</span><span>${c.name}</span>`;
+  pill.addEventListener('click',()=>openCat(c.id,c.name));
+  pillsEl.appendChild(pill);
+});
+
+// Observer pour animer les cartes à l'entrée
+const catObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('cat-visible');
+      catObs.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.catcard').forEach(c=>catObs.observe(c));
+
+function openCat(id,name){
+  // masquer grille, montrer produits
+  document.getElementById('cat-grid').style.display='none';
+  document.querySelector('.cats-intro').style.display='none';
+  document.getElementById('menu-products').style.display='block';
+
+  // mettre à jour pill active
+  document.querySelectorAll('.cat-pill').forEach(p=>{
+    p.classList.toggle('active',p.dataset.cat===id);
+  });
+
+  // scroll vers la section
+  setTimeout(()=>{
+    const target=document.getElementById(id);
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  },80);
+}
+
+// pill "Tout voir"
+const allPill=document.createElement('button');
+allPill.className='cat-pill active';
+allPill.innerHTML='<span>Tout voir</span>';
+allPill.addEventListener('click',()=>{
+  document.getElementById('cat-grid').style.display='grid';
+  document.querySelector('.cats-intro').style.display='block';
+  document.getElementById('menu-products').style.display='none';
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  allPill.classList.add('active');
+  document.getElementById('cats').scrollIntoView({behavior:'smooth'});
+});
+pillsEl.prepend(allPill);
+
+// ── SCROLL REVEAL produits ──
+const prodObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.pcard').forEach((c,i)=>setTimeout(()=>c.classList.add('visible'),i*55));
+      prodObs.unobserve(e.target);
+    }
+  });
+},{threshold:.06});
+document.querySelectorAll('[data-section]').forEach(s=>prodObs.observe(s));
+
+// ── PANIER DEMO ──
+let cartN=0;
+function addToCart(){
+  cartN++;
+  const el=document.getElementById('cart-count');
+  el.textContent=cartN;
+  el.animate([{transform:'scale(1.8)',color:'#0D0D0D'},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.34,1.56,.64,1)'});
+}
+document.querySelectorAll('.padd,.card-add').forEach(b=>b.addEventListener('click',addToCart));
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Mondial — Proposition</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#ffffff;color:#111;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* ── PAGE ── */
+.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px;position:relative}
+
+/* ── TITRE INTRO ── */
+.intro{text-align:center;max-width:680px;margin:0 auto}
+.intro-label{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#999;margin-bottom:1.2rem;opacity:0;animation:up .6s ease forwards .1s}
+.intro-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:.96;letter-spacing:-.03em;margin-bottom:1.2rem}
+.intro-title .line{display:block;overflow:hidden}
+.intro-title .line span{display:block;opacity:0;transform:translateY(100%);animation:slideup .75s cubic-bezier(.16,1,.3,1) forwards}
+.intro-sub{font-size:1.05rem;color:#666;line-height:1.6;opacity:0;animation:up .6s ease forwards 1.2s}
+
+/* ── DIVIDER ── */
+.divider{width:1px;height:70px;background:linear-gradient(to bottom,#e0e0e0,transparent);margin:60px auto;opacity:0;animation:up .6s ease forwards 1.5s}
+
+/* ── SECTION TITRE ── */
+.s-label{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#bbb;margin-bottom:.6rem}
+.s-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800;line-height:1.1;margin-bottom:.5rem}
+.s-title .red{color:#E53935}
+.s-title .green{color:#22a85a}
+.s-sub{font-size:.9rem;color:#888;line-height:1.55;max-width:480px}
+
+/* ── COMPARE BLOCK ── */
+#compare{background:#fff;padding:100px 24px}
+.compare-inner{max-width:860px;margin:0 auto}
+.compare-grid{display:grid;grid-template-columns:1fr 40px 1fr;gap:0;margin-top:3rem;align-items:stretch}
+
+.col-bad{background:#fff8f8;border:1.5px solid #ffd0d0;border-radius:20px;padding:2rem;display:flex;flex-direction:column;gap:1.2rem}
+.col-good{background:#f5fff9;border:1.5px solid #b2f0cb;border-radius:20px;padding:2rem;display:flex;flex-direction:column;gap:1.2rem}
+.col-mid{display:flex;align-items:center;justify-content:center}
+.vs{width:36px;height:36px;border-radius:50%;background:#111;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;letter-spacing:.04em}
+
+.col-head{display:flex;align-items:center;gap:10px;margin-bottom:.5rem}
+.col-icon{font-size:1.6rem}
+.col-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1rem}
+
+.pct-block{text-align:center;padding:1.4rem;border-radius:14px;background:#fff;border:1px solid #ffd0d0}
+.pct-block.good{border-color:#b2f0cb;background:#fff}
+.pct-num{font-family:'Bricolage Grotesque',sans-serif;font-size:3rem;font-weight:800;line-height:1}
+.pct-num.red{color:#E53935}
+.pct-num.green{color:#22a85a}
+.pct-caption{font-size:.75rem;color:#999;margin-top:4px;line-height:1.4}
+
+.fact-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.fact-row:last-child{border-bottom:none}
+.fact-icon{font-size:.9rem;flex-shrink:0;margin-top:2px}
+.fact-text{font-size:.83rem;color:#555;line-height:1.45}
+
+/* ── AVEC NOUS ── */
+#avecnous{background:#f8f8f8;padding:100px 24px}
+.avecnous-inner{max-width:860px;margin:0 auto}
+.services-list{margin-top:3rem;display:flex;flex-direction:column;gap:0}
+.srv{display:flex;align-items:flex-start;gap:20px;padding:28px 0;border-bottom:1px solid #ebebeb;opacity:0;transform:translateX(-20px);transition:opacity .6s ease,transform .6s ease}
+.srv.visible{opacity:1;transform:translateX(0)}
+.srv:last-child{border-bottom:none}
+.srv-num{font-family:'Bricolage Grotesque',sans-serif;font-size:2.5rem;font-weight:800;color:#e8e8e8;line-height:1;min-width:48px}
+.srv-body{}
+.srv-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.15rem;margin-bottom:.3rem}
+.srv-desc{font-size:.85rem;color:#888;line-height:1.5}
+
+/* ── ZÉRO % ── */
+#zeropct{background:#fff;padding:100px 24px;text-align:center}
+.zero-inner{max-width:600px;margin:0 auto}
+.zero-big{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(6rem,20vw,12rem);font-weight:800;line-height:.9;color:#111;letter-spacing:-.04em;opacity:0;animation:up .8s ease forwards}
+.zero-big span{color:#22a85a}
+.zero-sub{font-size:1.05rem;color:#666;margin-top:1.5rem;line-height:1.6;opacity:0;animation:up .6s ease forwards .3s}
+.zero-note{margin-top:2.5rem;display:inline-flex;align-items:center;gap:10px;background:#f0fdf5;border:1px solid #b2f0cb;border-radius:100px;padding:10px 20px;font-size:.8rem;color:#22a85a;font-weight:600;opacity:0;animation:up .6s ease forwards .5s}
+
+/* ── ANIMATIONS ── */
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideup{to{opacity:1;transform:translateY(0)}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .compare-grid{grid-template-columns:1fr;gap:12px}
+  .col-mid{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<!-- ── INTRO ── -->
+<div class="page" id="top">
+  <div class="intro">
+    <div class="intro-label">Le Mondial Ghribi · Aigle</div>
+    <h1 class="intro-title">
+      <span class="line"><span style="animation-delay:.3s">Aujourd'hui</span></span>
+      <span class="line"><span style="animation-delay:.5s">vous perdez.</span></span>
+    </h1>
+    <p class="intro-sub">Uber Eats et Just Eat gardent la majorité de vos marges. Vous n'avez ni site, ni réseaux sociaux, ni aucune visibilité propre. Voilà ce qu'on change.</p>
+    <div class="divider"></div>
+  </div>
+</div>
+
+<!-- ── COMPARAISON ── -->
+<div id="compare">
+  <div class="compare-inner">
+    <div class="reveal">
+      <div class="s-label">La réalité aujourd'hui</div>
+      <h2 class="s-title">Ce que vous <span class="red">perdez</span> à chaque commande</h2>
+    </div>
+
+    <div class="compare-grid">
+
+      <!-- COLONNE PLATEFORMES -->
+      <div class="col-bad reveal d1">
+        <div class="col-head">
+          <div class="col-icon">🛵</div>
+          <div class="col-name">Uber Eats & Just Eat</div>
+        </div>
+
+        <div class="pct-block">
+          <div class="pct-num red">32%</div>
+          <div class="pct-caption">pris par la plateforme<br>sur votre chiffre d'affaires</div>
+        </div>
+        <div class="pct-block" style="border-color:#ffd0d0">
+          <div class="pct-num red" style="font-size:2rem">+ 10%</div>
+          <div class="pct-caption">de marge que vous absorbez<br>pour rester compétitif</div>
+        </div>
+
+        <div>
+          <div class="fact-row"><div class="fact-icon">✕</div><div class="fact-text">Aucune donnée client — vous ne savez pas qui commande</div></div>
+          <div class="fact-row"><div class="fact-icon">✕</div><div class="fact-text">Zéro visibilité sur les réseaux sociaux</div></div>
+          <div class="fact-row"><div class="fact-icon">✕</div><div class="fact-text">Pas de site web propriétaire</div></div>
+          <div class="fact-row"><div class="fact-icon">✕</div><div class="fact-text">Dépendance totale à des tiers</div></div>
+        </div>
+      </div>
+
+      <div class="col-mid"><div class="vs">VS</div></div>
+
+      <!-- COLONNE AVEC NOUS -->
+      <div class="col-good reveal d2">
+        <div class="col-head">
+          <div class="col-icon">✦</div>
+          <div class="col-name">Avec nous</div>
+        </div>
+
+        <div class="pct-block good">
+          <div class="pct-num green">0%</div>
+          <div class="pct-caption">de commission sur votre<br>site web personnel</div>
+        </div>
+        <div class="pct-block good" style="border-color:#b2f0cb">
+          <div class="pct-num green" style="font-size:1.6rem">Prix plein</div>
+          <div class="pct-caption">sur Uber Eats & Just Eat<br>marge amortie, rien perdu</div>
+        </div>
+
+        <div>
+          <div class="fact-row"><div class="fact-icon">✓</div><div class="fact-text">Clients redirigés vers votre site — vous les possédez</div></div>
+          <div class="fact-row"><div class="fact-icon">✓</div><div class="fact-text">Instagram & TikTok actifs et gérés</div></div>
+          <div class="fact-row"><div class="fact-icon">✓</div><div class="fact-text">Site web avec commande directe</div></div>
+          <div class="fact-row"><div class="fact-icon">✓</div><div class="fact-text">Carte digitale de fidélisation</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── CE QU'ON FAIT ── -->
+<div id="avecnous">
+  <div class="avecnous-inner">
+    <div class="reveal">
+      <div class="s-label">Ce qu'on gère pour vous</div>
+      <h2 class="s-title">Tout inclus.<br><span class="green">Suivi & maintien.</span></h2>
+      <p class="s-sub">Un seul package. On s'occupe de tout, en continu.</p>
+    </div>
+
+    <div class="services-list">
+      <div class="srv">
+        <div class="srv-num">01</div>
+        <div class="srv-body">
+          <div class="srv-title">Création du site web</div>
+          <div class="srv-desc">Site professionnel avec menu, commande en ligne, lien direct — vos clients commandent chez vous, pas via un intermédiaire.</div>
+        </div>
+      </div>
+      <div class="srv">
+        <div class="srv-num">02</div>
+        <div class="srv-body">
+          <div class="srv-title">Redirection depuis Uber Eats & Just Eat</div>
+          <div class="srv-desc">On met les prix pleins sur les plateformes pour couvrir leurs commissions, et on redirige activement votre clientèle vers votre site.</div>
+        </div>
+      </div>
+      <div class="srv">
+        <div class="srv-num">03</div>
+        <div class="srv-body">
+          <div class="srv-title">Carte digitale de fidélisation</div>
+          <div class="srv-desc">Vos clients accumulent des points, reviennent plus souvent. Vous bâtissez une base de clients à vous.</div>
+        </div>
+      </div>
+      <div class="srv">
+        <div class="srv-num">04</div>
+        <div class="srv-body">
+          <div class="srv-title">Présence réseaux sociaux</div>
+          <div class="srv-desc">Instagram, TikTok — création des profils, publications régulières, photos et vidéos de vos plats pour attirer la clientèle locale.</div>
+        </div>
+      </div>
+      <div class="srv">
+        <div class="srv-num">05</div>
+        <div class="srv-body">
+          <div class="srv-title">Maintien & suivi continu</div>
+          <div class="srv-desc">Mises à jour des menus, des prix, des visuels — sur le site, sur les réseaux, sur les plateformes. Vous n'avez rien à faire.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ZÉRO % ── -->
+<div id="zeropct">
+  <div class="zero-inner">
+    <div class="reveal">
+      <div class="s-label">Votre nouveau taux de commission</div>
+    </div>
+    <div class="zero-big"><span>0</span>%</div>
+    <p class="zero-sub">Sur chaque commande passée via votre site.<br>Toute la marge reste dans votre poche.</p>
+    <div class="zero-note">
+      <span>✦</span>
+      <span>Tout en un · Maintien inclus · Un seul interlocuteur</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('on');
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Services stagger
+const srvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const items = e.target.querySelectorAll('.srv');
+      items.forEach((item,i) => setTimeout(() => item.classList.add('visible'), i*120));
+      srvObs.unobserve(e.target);
+    }
+  });
+},{threshold:.05});
+const sl = document.querySelector('.services-list');
+if(sl) srvObs.observe(sl);
+
+// Zéro counter animate
+const zeroObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const el = e.target.querySelector('.zero-big span');
+      if(el){
+        let v = 100;
+        const t = setInterval(() => {
+          v = Math.max(0, v - 4);
+          el.textContent = v;
+          if(v === 0) clearInterval(t);
+        }, 30);
+      }
+      zeroObs.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+const zd = document.getElementById('zeropct');
+if(zd) zeroObs.observe(zd);
+</script>
+</body>
+</html>
